@@ -1,0 +1,381 @@
+﻿:root {
+  --black: #000;
+  --white: #fff;
+  --line: #111;
+  --muted: #666;
+  --error: #b00000;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--white);
+  color: var(--black);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: var(--white);
+  color: var(--black);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.screen.is-active {
+  display: block;
+}
+
+#user-form-screen {
+  place-items: center;
+  padding: 22px 14px;
+}
+
+#user-form-screen.is-active {
+  display: grid;
+}
+
+.form-card {
+  width: min(100%, 430px);
+  border: 1px solid var(--line);
+  padding: 18px;
+  background: var(--white);
+}
+
+h1,
+h2 {
+  margin: 0 0 18px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+form {
+  display: grid;
+  gap: 13px;
+}
+
+.field-block {
+  display: grid;
+  gap: 6px;
+  text-align: left;
+}
+
+.field-block > span,
+.inline-field legend {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+input,
+.select-like {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: 9px 10px;
+  background: var(--white);
+  color: var(--black);
+}
+
+.inline-field {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.gender-row {
+  grid-template-columns: auto 1fr 1fr;
+  align-items: center;
+  column-gap: 12px;
+}
+
+.gender-row legend {
+  display: contents;
+}
+
+.gender-row label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  padding: 0 8px;
+}
+
+.gender-row input[type="checkbox"],
+.checkbox-list input[type="checkbox"] {
+  width: 18px;
+  min-height: 18px;
+  height: 18px;
+  accent-color: var(--black);
+}
+
+.error {
+  min-height: 15px;
+  color: var(--error);
+  font-size: 12px;
+}
+
+.dynamic-section {
+  display: grid;
+  gap: 8px;
+}
+
+.illness-row {
+  display: grid;
+  gap: 6px;
+}
+
+.illness-line {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.illness-line span {
+  font-weight: 700;
+  white-space: nowrap;
+  font-size: 15px;
+}
+
+.link-button {
+  width: max-content;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  font-size: 13px;
+}
+
+.checkbox-list {
+  max-height: 220px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  padding: 8px;
+}
+
+.checkbox-list label {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.checkbox-list label:last-child {
+  border-bottom: 0;
+}
+
+.primary-button,
+.save-appointment,
+.drawer-edit,
+.appointment-entry {
+  border: 1px solid var(--line);
+  min-height: 46px;
+  padding: 11px 14px;
+  font-weight: 700;
+}
+
+#home-screen {
+  position: relative;
+  padding: 24px 14px 36px;
+}
+
+.profile-button {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--black);
+  font-weight: 700;
+  z-index: 20;
+}
+
+.profile-drawer {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 50vw;
+  background: var(--white);
+  border-right: 1px solid var(--line);
+  padding: 76px 14px 18px;
+  transform: translateX(-100%);
+  transition: transform 160ms ease;
+  z-index: 18;
+}
+
+.profile-drawer.is-open {
+  transform: translateX(0);
+}
+
+.profile-drawer p {
+  margin: 0 0 11px;
+  white-space: normal;
+  font-size: 14px;
+}
+
+.drawer-edit {
+  width: 100%;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  border: 0;
+  background: transparent;
+  z-index: 16;
+}
+
+.home-content {
+  width: min(100%, 430px);
+  margin: 68px auto 0;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+}
+
+.appointment-entry {
+  width: min(100%, 250px);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--black);
+}
+
+.appointments {
+  width: 100%;
+  display: grid;
+  gap: 14px;
+}
+
+.appointment-card {
+  position: relative;
+  width: 100%;
+  min-height: 210px;
+  border: 1px solid var(--line);
+  padding: 16px 48px 46px 16px;
+  background: var(--white);
+}
+
+.appointment-card p {
+  margin: 0 0 11px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.delete-appointment {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  padding: 0;
+  background: var(--white);
+}
+
+.delete-appointment::before,
+.delete-appointment::after {
+  content: "";
+  position: absolute;
+  background: var(--black);
+}
+
+.delete-appointment::before {
+  left: 9px;
+  top: 11px;
+  width: 16px;
+  height: 18px;
+}
+
+.delete-appointment::after {
+  left: 7px;
+  top: 7px;
+  width: 20px;
+  height: 4px;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(0, 0, 0, 0.42);
+  z-index: 40;
+}
+
+.appointment-modal {
+  width: min(100%, 430px);
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  background: var(--white);
+  padding: 18px;
+}
+
+.save-appointment {
+  border-radius: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 380px) {
+  .gender-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .gender-row legend {
+    display: block;
+    grid-column: 1 / -1;
+  }
+
+  .illness-line {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+
+

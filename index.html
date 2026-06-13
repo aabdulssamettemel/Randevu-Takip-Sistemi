@@ -1,0 +1,121 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Randevu Takip Sistemi</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section id="user-form-screen" class="screen is-active" aria-labelledby="form-title">
+      <div class="form-card">
+        <h1 id="form-title">Kullanıcı Bilgileri</h1>
+        <form id="user-form" novalidate>
+          <label class="field-block">
+            <span>Ad ve soyad</span>
+            <input id="fullName" name="fullName" type="text" autocomplete="name">
+            <small class="error" data-error-for="fullName"></small>
+          </label>
+
+          <fieldset class="inline-field gender-row">
+            <legend>Cinsiyet:</legend>
+            <label><span>Erkek</span><input type="checkbox" name="gender" value="Erkek"></label>
+            <label><span>Kadın</span><input type="checkbox" name="gender" value="Kadın"></label>
+            <small class="error" data-error-for="gender"></small>
+          </fieldset>
+
+          <label class="field-block">
+            <span>Doğum tarihi</span>
+            <input id="birthDate" name="birthDate" type="text" inputmode="numeric" placeholder="GG,AA,YYY">
+            <small class="error" data-error-for="birthDate"></small>
+          </label>
+
+          <label class="field-block">
+            <span>Boy</span>
+            <input id="height" name="height" type="text" inputmode="decimal">
+            <small class="error" data-error-for="height"></small>
+          </label>
+
+          <label class="field-block">
+            <span>Kilo</span>
+            <input id="weight" name="weight" type="text" inputmode="decimal">
+            <small class="error" data-error-for="weight"></small>
+          </label>
+
+          <label class="field-block">
+            <span>Kan grubu</span>
+            <input id="bloodType" name="bloodType" type="text">
+            <small class="error" data-error-for="bloodType"></small>
+          </label>
+
+          <div class="dynamic-section">
+            <div id="illness-list"></div>
+            <button type="button" id="add-illness" class="link-button">Hastalık ekle</button>
+          </div>
+
+          <label class="field-block">
+            <span>Takipli olduğu bölümler:</span>
+            <button type="button" id="departments-toggle" class="select-like">Bölüm seç</button>
+            <div id="departments-list" class="checkbox-list" hidden></div>
+            <small class="error" data-error-for="departments"></small>
+          </label>
+
+          <button type="submit" class="primary-button">Kullanıcı bilgilerini kaydet</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="home-screen" class="screen" aria-labelledby="home-title">
+      <button id="profile-button" class="profile-button" aria-label="Kullanıcı bilgileri"></button>
+      <aside id="profile-drawer" class="profile-drawer" aria-label="Profil bilgileri">
+        <div id="profile-details"></div>
+        <button id="edit-user" class="drawer-edit">Kullanıcı bilgilerini düzenle</button>
+      </aside>
+      <button id="drawer-backdrop" class="drawer-backdrop" aria-label="Menüyü kapat" hidden></button>
+
+      <div class="home-content">
+        <h2 id="home-title" class="visually-hidden">Ana menü</h2>
+        <button id="open-appointment" class="appointment-entry">Randevu gir</button>
+        <div id="appointments" class="appointments"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal-backdrop" class="modal-backdrop" hidden>
+    <section class="appointment-modal" role="dialog" aria-modal="true" aria-labelledby="appointment-title">
+      <h2 id="appointment-title">Randevu Bilgileri</h2>
+      <form id="appointment-form" novalidate>
+        <label class="field-block">
+          <span>Hastane</span>
+          <input id="hospital" name="hospital" type="text">
+          <small class="error" data-error-for="hospital"></small>
+        </label>
+        <label class="field-block">
+          <span>Bölüm</span>
+          <input id="appointmentDepartment" name="appointmentDepartment" type="text">
+          <small class="error" data-error-for="appointmentDepartment"></small>
+        </label>
+        <label class="field-block">
+          <span>Tarih</span>
+          <input id="appointmentDate" name="appointmentDate" type="text" inputmode="numeric" placeholder="GG,AA,YYY">
+          <small class="error" data-error-for="appointmentDate"></small>
+        </label>
+        <label class="field-block">
+          <span>Doktor</span>
+          <input id="doctor" name="doctor" type="text">
+          <small class="error" data-error-for="doctor"></small>
+        </label>
+        <label class="field-block">
+          <span>Doktor odası</span>
+          <input id="room" name="room" type="number" min="0" max="99" inputmode="numeric">
+          <small class="error" data-error-for="room"></small>
+        </label>
+        <button type="submit" class="save-appointment">Randevuyu kaydet</button>
+      </form>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
